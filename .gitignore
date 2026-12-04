@@ -1,0 +1,35 @@
+# Virtual environments
+/raspbot/
+/.venv/
+/venv/
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Local datasets, drive recordings, and training checkpoints
+/laps/
+/laps_*/
+/runs/
+*.pt
+*.pth
+/analysis/**/history.json
+
+# Local credentials and agent settings
+.env
+.env.*
+!.env.example
+/.aws/
+/.agents/
+/.codex/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

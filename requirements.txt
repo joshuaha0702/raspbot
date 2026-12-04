@@ -1,0 +1,9 @@
+# W10_train.ipynb 학습용. Python 3.11 / 3.12 에서 확인.
+# 설치: python -m pip install -r requirements.txt
+torch>=2.9        # ONNX 내보내기가 torch 2.9 부터 기본인 방식(dynamo)을 씀. GPU 판은 README 참고
+numpy
+matplotlib
+onnx
+onnxruntime
+onnxscript        # torch 의 ONNX 내보내기에 필요
+jupyterlab        # 노트북 실행. VS Code 로만 열 거면 ipykernel 만 있어도 됨
