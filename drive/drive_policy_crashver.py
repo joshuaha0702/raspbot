@@ -14,11 +14,11 @@ W10 자율주행: 학습한 정책(ONNX)만으로 Raspbot V2 를 주행 (강의�
 모델과 같은 이름의 .json (학습 노트북이 저장)에서 주기·카메라 각도·바퀴 속도를 읽어
 수집 때와 똑같은 조건으로 주행합니다. (예: w10_policy_hz7_ep10.onnx -> w10_policy_hz7_ep10.json)
 
-사용법 (로봇 SSH 터미널에서, 이 파일과 model/ 폴더가 있는 곳에서)
+사용법 (로봇 SSH 터미널, 저장소 루트에서)
     sh /home/pi/project_demo/raspbot/killprocess.sh          # Yahboom 자동실행 끄기
-    python3 drive_policy.py                                    # model/ 안의 모델 목록 보기
-    python3 drive_policy.py model/w10_policy_hz7_ep10.onnx --no-move   # 1단계: 바퀴 안 돌리고 판단만 보기
-    python3 drive_policy.py model/w10_policy_hz7_ep10.onnx             # 2단계: 실제 주행
+    python3 drive/drive_policy.py                                    # model/ 안의 모델 목록 보기
+    python3 drive/drive_policy.py model/w10_policy_hz7_ep10.onnx --no-move   # 1단계: 바퀴 안 돌리고 판단만 보기
+    python3 drive/drive_policy.py model/w10_policy_hz7_ep10.onnx             # 2단계: 실제 주행
 
 키 (터미널에서)
     Enter      : 주행 시작 (처음 한 번)
@@ -59,11 +59,15 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
+RUN_DIR = os.path.join(PROJECT_ROOT, "runs")
+
 FWD, RIGHT, LEFT, STOP = 0, 1, 2, 3
 NAMES = ["전진", "우회전", "좌회전", "정지"]
 
 # 수집 노트북(raspbot_data_collection)과 같은 카메라 설정
-CAM_W, CAM_H, CAM_FPS = 640, 480, 30
+CAM_W, CAM_H, CAM_FPS = 320, 240, 30
 CAMERA_STALE_S = 0.5
 WATCHDOG_TIMEOUT_S = 0.5
 
@@ -141,7 +145,17 @@ class Robot:
 
 
 # ===================== 카메라 스레드 =====================
-ca
+class Camera(threading.Thread):
+    def __init__(self, fake=False):
+        super().__init__(daemon=True)
+        self.fake, self.lock, self.frame, self.t, self.running = fake, threading.Lock(), None, 0.0, True
+        if not fake:
+            self.cap = cv2.VideoCapture(0)
+            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAM_W)
+            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAM_H)
+            self.cap.set(cv2.CAP_PROP_FPS, CAM_FPS)
+            self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+            if not self.cap.isOpened():
                 raise RuntimeError("카메라를 열 수 없습니다 (다른 노트북·프로그램이 쓰고 있지 않은지 확인)")
 
     def run(self):
@@ -206,8 +220,8 @@ def _raise_exit(signum, frame):
 
 
 def list_models():
-    files = sorted(glob.glob("model/*.onnx") + glob.glob("*.onnx"))
-    print("사용할 모델을 지정하세요. 예: python3 drive_policy.py model/w10_policy_hz7_ep10.onnx --no-move\n")
+    files = sorted(glob.glob(os.path.join(PROJECT_ROOT, "model", "*.onnx")) + glob.glob("*.onnx"))
+    print("사용할 모델을 지정하세요. 예: python3 drive/drive_policy.py model/w10_policy_hz7_ep10.onnx --no-move\n")
     for p in files:
         cfg = os.path.splitext(p)[0] + ".json"
         if os.path.exists(cfg):
@@ -229,6 +243,8 @@ def main():
     ap.add_argument("--fake-camera", action="store_true")
     ap.add_argument("--no-watchdog", action="store_true")
     args = ap.parse_args()
+    if args.model and not os.path.exists(args.model):
+        args.model = os.path.join(PROJECT_ROOT, args.model)
 
     if not args.model:
         list_models()
@@ -275,7 +291,7 @@ def main():
 
         if not args.dry_run and not args.no_watchdog:
             wd = subprocess.Popen([sys.executable, "-c", WATCHDOG_CODE, str(WATCHDOG_TIMEOUT_S)],
-                                  stdin=subprocess.PIPE, start_new_session=True)
+                                  stdin=subprocess.PIPE, start_new_session=True, cwd=PROJECT_ROOT)
 
         # 출발 전: 서 있는 상태로 (stack-1)장 이력을 채움 (수집 때 출발 직전 4장을 남긴 것과 같은 조건)
         frames = deque(maxlen=stack)
@@ -369,8 +385,8 @@ def main():
         keys.restore()
         crash = end_reason == "crash"
         if (args.log or crash) and log["actions"]:
-            os.makedirs("runs", exist_ok=True)
-            path = os.path.join("runs", time.strftime("drive_%Y%m%d_%H%M%S")
+            os.makedirs(RUN_DIR, exist_ok=True)
+            path = os.path.join(RUN_DIR, time.strftime("drive_%Y%m%d_%H%M%S")
                                 + ("_crash" if crash else "") + ".npz")
             np.savez_compressed(path, frames=np.array(log["frames"], np.uint8),
                                 actions=np.array(log["actions"], np.int64), probs=np.array(log["probs"]),

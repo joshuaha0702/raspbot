@@ -15,10 +15,10 @@ TP1 의 drive_tp1.py / tp1_policy.py 를 기반으로, 로봇에서 쓰는 기�
 
 사용법 (로봇 SSH 터미널, 이 파일과 모델 .onnx/.json 이 있는 ~/26_11_23 에서)
     sh /home/pi/project_demo/raspbot/killprocess.sh
-    python3 drive_policy_1130.py                                                     # 모델 목록
-    python3 drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx --no-move --no-beep  # 바퀴·부저 없이 판단만
-    python3 drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx --laps 1             # 1바퀴 시험
-    python3 drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx                      # 3바퀴
+    python3 drive/drive_policy_1130.py                                                     # 모델 목록
+    python3 drive/drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx --no-move --no-beep  # 바퀴·부저 없이 판단만
+    python3 drive/drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx --laps 1             # 1바퀴 시험
+    python3 drive/drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx                      # 3바퀴
 
 키 (터미널)
     Enter      : 시작 부저 + 출발 (처음 한 번)
@@ -65,6 +65,10 @@ from collections import deque
 import cv2
 import numpy as np
 import onnxruntime as ort
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
+RUN_DIR = os.path.join(PROJECT_ROOT, "runs")
 
 FWD, RIGHT, LEFT, STOP = 0, 1, 2, 3
 NAMES = ["전진", "우회전", "좌회전", "정지"]
@@ -484,8 +488,8 @@ def _raise_exit(signum, frame):
 
 
 def list_models():
-    files = sorted(glob.glob("model/*.onnx") + glob.glob("*.onnx"))
-    print("사용할 모델을 지정하세요. 예: python3 drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx --no-move\n")
+    files = sorted(glob.glob(os.path.join(PROJECT_ROOT, "model", "*.onnx")) + glob.glob("*.onnx"))
+    print("사용할 모델을 지정하세요. 예: python3 drive/drive_policy_1130.py model/w10_policy_hz7_stopgo_ep40.onnx --no-move\n")
     for p in files:
         cfg = os.path.splitext(p)[0] + ".json"
         if os.path.exists(cfg):
@@ -511,8 +515,12 @@ def main():
     ap.add_argument("--no-watchdog", action="store_true")
     ap.add_argument("--show", metavar="RUN_NPZ")
     args = ap.parse_args()
+    if args.model and not os.path.exists(args.model):
+        args.model = os.path.join(PROJECT_ROOT, args.model)
 
     if args.show:
+        if not os.path.exists(args.show):
+            args.show = os.path.join(PROJECT_ROOT, args.show)
         show_log(args.show)
         return
     if not args.model:
@@ -557,7 +565,7 @@ def main():
 
         if not args.dry_run and not args.no_watchdog:
             wd = subprocess.Popen([sys.executable, "-c", WATCHDOG_CODE, str(WATCHDOG_TIMEOUT_S)],
-                                  stdin=subprocess.PIPE, start_new_session=True)
+                                  stdin=subprocess.PIPE, start_new_session=True, cwd=PROJECT_ROOT)
 
         # 출발 전: 서 있는 화면으로 이력 채움 (Enter 기다리는 동안 계속 → Enter 순간 바로 출발)
         pol.reset()
@@ -700,8 +708,8 @@ def main():
             print(f"\n[랩] 코너 {nc}개 = {nc // CORNERS_PER_LAP}바퀴 + {nc % CORNERS_PER_LAP}코너 | 종료 부저 "
                   + (f"{finish_time:.2f}s ({pol.finish_by})" if finish_time > 0 else "없음"))
             if not args.no_log or crash:
-                os.makedirs("runs", exist_ok=True)
-                path = os.path.join("runs", time.strftime("drive1130_%Y%m%d_%H%M%S") + f"_{end_reason}.npz")
+                os.makedirs(RUN_DIR, exist_ok=True)
+                path = os.path.join(RUN_DIR, time.strftime("drive1130_%Y%m%d_%H%M%S") + f"_{end_reason}.npz")
                 np.savez_compressed(
                     path, frames=np.array(log["frames"], np.uint8), actions=np.array(log["actions"], np.int64),
                     probs=np.array(log["probs"]), times=np.array(log["times"]), model=np.array(args.model),

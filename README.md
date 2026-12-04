@@ -9,22 +9,25 @@
 raspbot/
 ├─ README.md
 ├─ requirements.txt
-├─ W10_train.ipynb                     기본 학습 및 ONNX 내보내기
-├─ W10_compare_flip_kmeans.ipynb       좌우 반전·7색 전처리 비교
-├─ W10_compare_hyperparameters.ipynb   학습률·에폭·스케줄러·프레임 수 비교
-├─ drive_policy_30fps.py              30fps 카메라 주행 스크립트
-├─ drive_policy*.py                   기본·이전 버전·랩 종료 주행 스크립트
-├─ model/                            배포용 ONNX와 같은 이름의 JSON
-├─ analysis/                         실험 결과 JSON·분할 정보·그래프
-├─ laps/                             로컬 수집 데이터
-└─ raspbot/                          로컬 Python 가상환경
+├─ notebooks/
+│  ├─ W10_train.ipynb                     기본 학습 및 ONNX 내보내기
+│  ├─ W10_compare_flip_kmeans.ipynb       좌우 반전·7색 전처리 비교
+│  └─ W10_compare_hyperparameters.ipynb   하이퍼파라미터·입력 프레임 수 비교
+├─ drive/
+│  ├─ drive_policy_30fps.py              30fps 카메라 주행 스크립트
+│  └─ drive_policy*.py                   기본·이전 버전·랩 종료 주행 스크립트
+├─ model/                               배포용 ONNX와 같은 이름의 JSON
+├─ analysis/                            실험 결과 JSON·분할 정보·그래프
+├─ laps/                                로컬 수집 데이터
+└─ raspbot/                             로컬 Python 가상환경
 ```
 
 기본 데이터 경로는 `laps/lap_*.npz`이며, 현재 데이터는 30Hz로 기록된 32×32 RGB 프레임입니다.
 `laps/middle/`만 사용하려면 설정 셀의 `DATA_DIRS`와 `VAL_DIRS`를 함께 변경합니다.
 데이터·가상환경·학습 체크포인트·주행 기록·캐시는 `.gitignore`로 제외합니다.
 `model/`의 ONNX·JSON과 `analysis/`의 결과·분할 정보·그래프·팔레트는 Git으로 관리합니다.
-노트북은 저장소 루트를 작업 폴더로 사용합니다.
+노트북은 저장소 루트 또는 notebooks/에서 실행하면 저장소 루트를 작업 폴더로 설정합니다.
+주행 스크립트는 저장소 루트의 model/을 찾고 주행 기록을 runs/에 저장합니다.
 
 ## 1. 설치 (처음 한 번)
 
@@ -52,7 +55,7 @@ python3 -m venv .venv
 ```
 .venv\Scripts\python -m jupyter lab          (Mac/Linux: .venv/bin/python -m jupyter lab)
 ```
-브라우저가 열리면 `W10_train.ipynb` → 메뉴 **Run → Run All Cells**.
+브라우저가 열리면 `notebooks/W10_train.ipynb` → 메뉴 **Run → Run All Cells**.
 VS Code 로 열어도 됩니다 (오른쪽 위 커널 선택에서 이 폴더의 `.venv` 를 고르고 **Run All**).
 
 셀 순서와 확인할 곳:
@@ -140,15 +143,15 @@ scp model/w10_policy.onnx model/w10_policy.json pi@192.168.1.11:~/Week9/model/
 그다음 로봇 SSH 터미널에서, 로봇에 있는 주행 스크립트에 그 모델을 지정해 실행합니다. 처음엔 `--no-move` 로 바퀴를 들고 판단만 확인한 뒤 트랙에서 돌리세요.
 ```
 cd ~/Week9
-python3 drive_policy_30fps.py model/w10_policy.onnx --no-move
+python3 drive/drive_policy_30fps.py model/w10_policy.onnx --no-move
 ```
-주행 스크립트는 저장소 루트에 있습니다. 로봇에는 OpenCV, onnxruntime과 Raspbot 라이브러리가 필요합니다.
+주행 스크립트는 drive/에 있습니다. 로봇에는 OpenCV, onnxruntime과 Raspbot 라이브러리가 필요합니다.
 `drive_policy_30fps.py`는 JSON의 `stack`을 읽고, 없으면 ONNX 채널 수에서 프레임 수를 계산합니다.
 `--stack 10`으로 직접 지정할 수도 있으며 ONNX 입력 채널 수와 일치하는지 시작 전에 검사합니다.
 `model/`의 기존 모델은 파일 이름과 JSON에서 수집 주기·입력 장수를 확인합니다.
 
 ```bash
-python3 drive_policy_30fps.py model/모델.onnx --stack 10 --no-move --log
+python3 drive/drive_policy_30fps.py model/모델.onnx --stack 10 --no-move --log
 ```
 
 실험 노트북의 `.pt` 체크포인트는 학습·검증용입니다.
@@ -169,8 +172,8 @@ python3 drive_policy_30fps.py model/모델.onnx --stack 10 --no-move --log
 
 ## 실험 노트북
 
-`W10_compare_flip_kmeans.ipynb`는 같은 분할에서 RGB와 학습 데이터로 구한 고정 7색 입력을 비교합니다.
-`W10_compare_hyperparameters.ipynb`는 기존 학습률, 낮춘 학습률, 장기 학습, 코사인 감소를 여러 학습 시드로 비교합니다.
+`notebooks/W10_compare_flip_kmeans.ipynb`는 같은 분할에서 RGB와 학습 데이터로 구한 고정 7색 입력을 비교합니다.
+`notebooks/W10_compare_hyperparameters.ipynb`는 기존 학습률, 낮춘 학습률, 장기 학습, 코사인 감소를 여러 학습 시드로 비교합니다.
 맨 위 설정의 `STACK`, `FLIP_PROB`, `TRAIN_SEEDS`, `EXPERIMENTS`로 실험을 지정합니다.
 
 하이퍼파라미터 비교의 검증은 원본과 고정 반전본을 각각 평가합니다.
