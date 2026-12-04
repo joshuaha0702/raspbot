@@ -1,0 +1,66 @@
+{
+  "onnx": "w10_policy_stack10_longer_seed0_ep78_val_bacc.onnx",
+  "input_name": "input",
+  "stack": 10,
+  "input_shape": [
+    1,
+    30,
+    32,
+    32
+  ],
+  "preprocess": "camera BGR -> cv2.resize(32x32, INTER_AREA) -> RGB -> CHW uint8; stack 10 frames oldest->newest -> (30,32,32) float32 / 255",
+  "control_hz": 30,
+  "action_names": [
+    "FWD",
+    "RIGHT",
+    "LEFT",
+    "STOP"
+  ],
+  "collect_config": {
+    "control_hz": 30,
+    "img_w": 32,
+    "img_h": 32,
+    "camera_pan": 115,
+    "camera_tilt": 0,
+    "speed_forward": 100,
+    "turn_outer": 100,
+    "turn_inner": 0,
+    "action_names": [
+      "forward",
+      "right",
+      "left",
+      "stop"
+    ]
+  },
+  "collect_config_source": "laps/lap_062_tilt0_spd100_hz30.npz",
+  "train_preprocess": {
+    "DROP_STOP": true
+  },
+  "best_epoch": 78,
+  "seed": 0,
+  "experiment": {
+    "name": "longer",
+    "lr": 0.0003,
+    "epochs": 80,
+    "scheduler": "constant"
+  },
+  "selection": "val_bacc",
+  "val_acc": 89.64272825694695,
+  "val_balanced_acc": 89.56491974298295,
+  "validation_score": "mean recall of FWD RIGHT LEFT on original plus mirrored validation",
+  "train_samples": 10542,
+  "val_samples": 2771,
+  "data_dirs": [
+    "laps"
+  ],
+  "source_checkpoint": "analysis/hyperparameter_comparison_mirrored_val_stack10/longer_seed0_best_val_bacc.pt",
+  "source_checkpoint_sha256": "aa028d1b6935f53755403cb0401eca493eee2d3093882740e0f8cdd139d8d4f3",
+  "onnx_validation": {
+    "ir_version": 9,
+    "opset": 20,
+    "max_abs_diff": 1.52587890625e-05,
+    "single_batch_tested": true,
+    "original_and_mirrored_test_samples": 32,
+    "argmax_matches": true
+  }
+}
