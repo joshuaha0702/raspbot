@@ -154,8 +154,22 @@ python3 drive/drive_policy_30fps.py model/w10_policy.onnx --no-move
 python3 drive/drive_policy_30fps.py model/모델.onnx --stack 10 --no-move --log
 ```
 
-실험 노트북의 `.pt` 체크포인트는 학습·검증용입니다.
-로봇 주행에는 ONNX 내보내기와 같은 이름의 배포 설정 JSON이 필요합니다.
+하이퍼파라미터 노트북의 마지막 내보내기 셀은 저장된 results.json에서 최고 점수 체크포인트를 골라 model/에 ONNX와 같은 이름의 주행 JSON을 저장합니다.
+설정 셀의 EXPORT_SELECTION은 val_bacc 또는 val_acc로 지정합니다.
+기본값 val_bacc는 원본+반전 합산 균형 정확도이며, 저장된 .pt에서 모델을 복원하므로 재학습이 필요하지 않습니다.
+새 커널에서는 설정·임포트·MyLeNet 모델 정의 셀을 먼저 실행합니다.
+
+기존 체크포인트에 수집 설정이 없으면 당시 학습 NPZ에서 주기·카메라 각도·바퀴 속도를 읽습니다.
+향후 체크포인트와 결과 JSON에는 수집 설정을 함께 저장합니다.
+내보내기는 실제 검증 영상으로 PyTorch·ONNX 출력과 행동을 비교하고 IR 10·opset 20 이하인지 검사합니다.
+
+현재 내보낸 10장 모델은 longer_seed0의 78에폭이며, 원본 정확도 89.64%, 합산 균형 정확도 89.56%입니다.
+
+```bash
+python3 drive/drive_policy_30fps.py model/w10_policy_stack10_longer_seed0_ep78_val_bacc.onnx --no-move --log
+```
+
+같은 이름의 JSON에 stack=10이 저장돼 있어 --stack 옵션을 생략할 수 있습니다.
 
 - 로봇의 onnxruntime(1.18)은 ONNX IR 10·opset 20 까지만 읽습니다. ⑩ 셀이 자동으로 맞추고 검사하므로 `[경고] opset` 이 안 나오면 됩니다.
 
