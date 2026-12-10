@@ -1,0 +1,17 @@
+Device: cuda | torch 2.11.0+cu128
+  제외 62개: 전진 속도 100 (고른 속도 200)  (lap_060_tilt20_spd100_hz30.npz … lap_121_tilt20_spd100_hz30.npz)
+수집 속도 (전진, 회전 바깥, 회전 안쪽) = (200, 115, 0)
+바퀴 64개 → train 51 / val 13, 정지 프레임 삭제 10265 → 9168, 초음파 읽기 실패 0개 (직전 정상값으로 채움)
+샘플 train 6647 [2187, 33, 4427, 0] / val 1673 [588, 4, 1081, 0]  (전진/우/좌/정지)
+점수에 쓰는 행동: ['FWD', 'LEFT'], 클래스 가중치 [0.76, 5.0, 0.38, 0.0]
+  fuse_A_seed0      best ep 17  점수  90.06%  acc  89.72%  (전진  90.5 / 좌  89.6)  초음파 섞으면  89.69%  29s
+
+[요약] 시드 평균 ± 표준편차 (같은 검증 바퀴)
+  구성        점수(%)          정확도(%)      초음파 섞었을 때 점수 하락(%p)
+  fuse_A       90.06 ± -       89.72 ± -       +0.36
+notebooks\W10_train_us_fusion.py:503: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(wrap, (torch.from_numpy(xi[:1]), torch.from_numpy(ui[:1])), str(t_onnx),
+
+[내보내기] fuse_A_seed0 (ep 17): 점수 90.06% / 초음파 섞으면 89.69%
+  ONNX 입력 image [1, 30, 32, 32] + ultrasonic [1, 10], IR 9, opset 20, torch/onnx 최대 차이 2.86e-06
+  저장 model\w10_policy_us_fuse_A_spd200_seed0_ep17.onnx / w10_policy_us_fuse_A_spd200_seed0_ep17.json

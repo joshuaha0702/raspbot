@@ -1,0 +1,33 @@
+Device: cuda | torch 2.11.0+cu128
+바퀴 62개 → train 50 / val 12, 정지 프레임 삭제 12757 → 12056, 초음파 읽기 실패 0개 (직전 정상값으로 채움)
+샘플 train 9350 [4610, 12, 4728, 0] / val 2282 [1194, 0, 1088, 0]  (전진/우/좌/정지)
+점수에 쓰는 행동: ['FWD', 'LEFT'], 클래스 가중치 [0.51, 5.0, 0.49, 0.0]
+  image_only_seed0  best ep 69  점수  91.21%  acc  91.28%  (전진  92.8 / 좌  89.6)  44s
+  image_only_seed1  best ep 70  점수  92.01%  acc  92.07%  (전진  93.2 / 좌  90.8)  48s
+  image_only_seed2  best ep 78  점수  92.55%  acc  92.51%  (전진  91.5 / 좌  93.6)  43s
+  us_only_seed0     best ep 77  점수  88.82%  acc  88.69%  (전진  86.0 / 좌  91.6)  초음파 섞으면  50.35%  31s
+  us_only_seed1     best ep 65  점수  88.69%  acc  88.69%  (전진  88.8 / 좌  88.6)  초음파 섞으면  50.48%  30s
+  us_only_seed2     best ep 75  점수  89.00%  acc  88.91%  (전진  87.1 / 좌  90.9)  초음파 섞으면  50.27%  29s
+  fuse_A_seed0      best ep 40  점수  91.97%  acc  91.94%  (전진  91.3 / 좌  92.6)  초음파 섞으면  90.66%  47s
+  fuse_A_seed1      best ep 72  점수  92.36%  acc  92.38%  (전진  92.7 / 좌  92.0)  초음파 섞으면  91.53%  46s
+  fuse_A_seed2      best ep 76  점수  91.99%  acc  91.98%  (전진  91.9 / 좌  92.1)  초음파 섞으면  91.10%  60s
+  fuse_B_seed0      best ep 77  점수  91.76%  acc  91.72%  (전진  90.9 / 좌  92.6)  초음파 섞으면  90.76%  65s
+  fuse_B_seed1      best ep 73  점수  91.92%  acc  91.89%  (전진  91.3 / 좌  92.6)  초음파 섞으면  86.61%  52s
+  fuse_B_seed2      best ep 79  점수  92.33%  acc  92.33%  (전진  92.3 / 좌  92.4)  초음파 섞으면  91.08%  60s
+  fuse_C_seed0      best ep 61  점수  92.10%  acc  92.02%  (전진  90.5 / 좌  93.8)  초음파 섞으면  89.33%  58s
+  fuse_C_seed1      best ep 77  점수  92.23%  acc  92.24%  (전진  92.5 / 좌  92.0)  초음파 섞으면  89.48%  62s
+  fuse_C_seed2      best ep 72  점수  91.74%  acc  91.76%  (전진  92.2 / 좌  91.3)  초음파 섞으면  89.79%  64s
+
+[요약] 시드 평균 ± 표준편차 (같은 검증 바퀴)
+  구성        점수(%)          정확도(%)      초음파 섞었을 때 점수 하락(%p)
+  image_only   91.92 ± 0.68    91.95 ± 0.62    -
+  us_only      88.84 ± 0.16    88.77 ± 0.13    +38.47
+  fuse_A       92.10 ± 0.22    92.10 ± 0.24    +1.01
+  fuse_B       92.00 ± 0.30    91.98 ± 0.32    +2.52
+  fuse_C       92.02 ± 0.26    92.01 ± 0.24    +2.49
+notebooks\W10_train_us_fusion.py:482: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  t_onnx = Path(tmp) / onnx_path.name
+
+[내보내기] fuse_A_seed1 (ep 72): 점수 92.36% / 초음파 섞으면 91.53%
+  ONNX 입력 image [1, 30, 32, 32] + ultrasonic [1, 10], IR 9, opset 20, torch/onnx 최대 차이 1.14e-05
+  저장 model\w10_policy_us_fuse_A_seed1_ep72.onnx / w10_policy_us_fuse_A_seed1_ep72.json

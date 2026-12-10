@@ -1,0 +1,976 @@
+{
+  "frame_offsets": [
+    60,
+    39,
+    26,
+    17,
+    11,
+    7,
+    4,
+    2,
+    1,
+    0
+  ],
+  "us_offsets": [
+    60,
+    39,
+    26,
+    17,
+    11,
+    7,
+    4,
+    2,
+    1,
+    0
+  ],
+  "control_hz": 30,
+  "collect_config": {
+    "control_hz": 30,
+    "img_w": 32,
+    "img_h": 32,
+    "camera_pan": 135,
+    "camera_tilt": 20,
+    "speed_forward": 200,
+    "turn_outer": 115,
+    "turn_inner": 0,
+    "action_names": [
+      "forward",
+      "right",
+      "left",
+      "stop"
+    ],
+    "ultrasonic": "front distance [mm], -1 = read failure"
+  },
+  "require": {
+    "control_hz": 30,
+    "camera_pan": 135,
+    "camera_tilt": 20
+  },
+  "min_lap_index": 60,
+  "speed": 200,
+  "tag": null,
+  "us_filter": {
+    "median": 3,
+    "clip_mm": 1000.0,
+    "invalid": "last valid (none yet -> clip)"
+  },
+  "augment": {
+    "image": true,
+    "flip": false,
+    "us_noise_mm": 10.0,
+    "us_spike_p": 0.05,
+    "us_spike_mm": 200.0,
+    "us_dropout": 0.2
+  },
+  "train": {
+    "lr": 0.0003,
+    "epochs": 80,
+    "batch": 64,
+    "seeds": [
+      0
+    ]
+  },
+  "split": {
+    "seed": 0,
+    "train_laps": [
+      "laps_us/lap_122_tilt20_spd200_hz30.npz",
+      "laps_us/lap_124_tilt20_spd200_hz30.npz",
+      "laps_us/lap_126_tilt20_spd200_hz30.npz",
+      "laps_us/lap_127_tilt20_spd200_hz30.npz",
+      "laps_us/lap_129_tilt20_spd200_hz30.npz",
+      "laps_us/lap_130_tilt20_spd200_hz30.npz",
+      "laps_us/lap_131_tilt20_spd200_hz30.npz",
+      "laps_us/lap_132_tilt20_spd200_hz30.npz",
+      "laps_us/lap_133_tilt20_spd200_hz30.npz",
+      "laps_us/lap_134_tilt20_spd200_hz30.npz",
+      "laps_us/lap_135_tilt20_spd200_hz30.npz",
+      "laps_us/lap_136_tilt20_spd200_hz30.npz",
+      "laps_us/lap_138_tilt20_spd200_hz30.npz",
+      "laps_us/lap_139_tilt20_spd200_hz30.npz",
+      "laps_us/lap_140_tilt20_spd200_hz30.npz",
+      "laps_us/lap_141_tilt20_spd200_hz30.npz",
+      "laps_us/lap_142_tilt20_spd200_hz30.npz",
+      "laps_us/lap_143_tilt20_spd200_hz30.npz",
+      "laps_us/lap_145_tilt20_spd200_hz30.npz",
+      "laps_us/lap_146_tilt20_spd200_hz30.npz",
+      "laps_us/lap_147_tilt20_spd200_hz30.npz",
+      "laps_us/lap_149_tilt20_spd200_hz30.npz",
+      "laps_us/lap_150_tilt20_spd200_hz30.npz",
+      "laps_us/lap_151_tilt20_spd200_hz30.npz",
+      "laps_us/lap_152_tilt20_spd200_hz30.npz",
+      "laps_us/lap_153_tilt20_spd200_hz30.npz",
+      "laps_us/lap_154_tilt20_spd200_hz30.npz",
+      "laps_us/lap_155_tilt20_spd200_hz30.npz",
+      "laps_us/lap_156_tilt20_spd200_hz30.npz",
+      "laps_us/lap_157_tilt20_spd200_hz30.npz",
+      "laps_us/lap_158_tilt20_spd200_hz30.npz",
+      "laps_us/lap_159_tilt20_spd200_hz30.npz",
+      "laps_us/lap_160_tilt20_spd200_hz30.npz",
+      "laps_us/lap_161_tilt20_spd200_hz30.npz",
+      "laps_us/lap_162_tilt20_spd200_hz30.npz",
+      "laps_us/lap_163_tilt20_spd200_hz30.npz",
+      "laps_us/lap_165_tilt20_spd200_hz30.npz",
+      "laps_us/lap_166_tilt20_spd200_hz30.npz",
+      "laps_us/lap_167_tilt20_spd200_hz30.npz",
+      "laps_us/lap_168_tilt20_spd200_hz30.npz",
+      "laps_us/lap_170_tilt20_spd200_hz30.npz",
+      "laps_us/lap_171_tilt20_spd200_hz30.npz",
+      "laps_us/lap_172_tilt20_spd200_hz30.npz",
+      "laps_us/lap_173_tilt20_spd200_hz30.npz",
+      "laps_us/lap_176_tilt20_spd200_hz30.npz",
+      "laps_us/lap_178_tilt20_spd200_hz30.npz",
+      "laps_us/lap_180_tilt20_spd200_hz30.npz",
+      "laps_us/lap_182_tilt20_spd200_hz30.npz",
+      "laps_us/lap_184_tilt20_spd200_hz30.npz",
+      "laps_us/lap_185_tilt20_spd200_hz30.npz",
+      "laps_us/lap_186_tilt20_spd200_hz30.npz",
+      "laps_us/lap_187_tilt20_spd200_hz30.npz",
+      "laps_us/lap_188_tilt20_spd200_hz30.npz",
+      "laps_us/lap_189_tilt20_spd200_hz30.npz",
+      "laps_us/lap_193_tilt20_spd200_hz30.npz",
+      "laps_us/lap_196_tilt20_spd200_hz30.npz",
+      "laps_us/lap_197_tilt20_spd200_hz30.npz",
+      "laps_us/lap_198_tilt20_spd200_hz30.npz",
+      "laps_us/lap_200_tilt20_spd200_hz30.npz",
+      "laps_us/lap_201_tilt20_spd200_hz30.npz",
+      "laps_us/lap_202_tilt20_spd200_hz30.npz",
+      "laps_us/lap_203_tilt20_spd200_hz30.npz",
+      "laps_us/lap_204_tilt20_spd200_hz30.npz",
+      "laps_us/lap_205_tilt20_spd200_hz30.npz",
+      "laps_us/lap_206_tilt20_spd200_hz30.npz",
+      "laps_us/lap_207_tilt20_spd200_hz30.npz",
+      "laps_us/lap_208_tilt20_spd200_hz30.npz",
+      "laps_us/lap_210_tilt20_spd200_hz30.npz",
+      "laps_us/lap_211_tilt20_spd200_hz30.npz",
+      "laps_us/lap_212_tilt20_spd200_hz30.npz",
+      "laps_us/lap_213_tilt20_spd200_hz30.npz",
+      "laps_us/lap_214_tilt20_spd200_hz30.npz",
+      "laps_us/lap_215_tilt20_spd200_hz30.npz",
+      "laps_us/lap_216_tilt20_spd200_hz30.npz",
+      "laps_us/lap_217_tilt20_spd200_hz30.npz",
+      "laps_us/lap_220_tilt20_spd200_hz30.npz",
+      "laps_us/lap_221_tilt20_spd200_hz30.npz",
+      "laps_us/lap_222_tilt20_spd200_hz30.npz",
+      "laps_us/lap_223_tilt20_spd200_hz30.npz",
+      "laps_us/lap_224_tilt20_spd200_hz30.npz",
+      "laps_us/lap_225_tilt20_spd200_hz30.npz"
+    ],
+    "val_laps": [
+      "laps_us/lap_123_tilt20_spd200_hz30.npz",
+      "laps_us/lap_125_tilt20_spd200_hz30.npz",
+      "laps_us/lap_128_tilt20_spd200_hz30.npz",
+      "laps_us/lap_137_tilt20_spd200_hz30.npz",
+      "laps_us/lap_144_tilt20_spd200_hz30.npz",
+      "laps_us/lap_148_tilt20_spd200_hz30.npz",
+      "laps_us/lap_164_tilt20_spd200_hz30.npz",
+      "laps_us/lap_169_tilt20_spd200_hz30.npz",
+      "laps_us/lap_174_tilt20_spd200_hz30.npz",
+      "laps_us/lap_175_tilt20_spd200_hz30.npz",
+      "laps_us/lap_177_tilt20_spd200_hz30.npz",
+      "laps_us/lap_179_tilt20_spd200_hz30.npz",
+      "laps_us/lap_181_tilt20_spd200_hz30.npz",
+      "laps_us/lap_183_tilt20_spd200_hz30.npz",
+      "laps_us/lap_194_tilt20_spd200_hz30.npz",
+      "laps_us/lap_195_tilt20_spd200_hz30.npz",
+      "laps_us/lap_199_tilt20_spd200_hz30.npz",
+      "laps_us/lap_209_tilt20_spd200_hz30.npz",
+      "laps_us/lap_218_tilt20_spd200_hz30.npz",
+      "laps_us/lap_219_tilt20_spd200_hz30.npz"
+    ]
+  },
+  "skipped": [
+    [
+      "laps_us/lap_060_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_061_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_062_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_063_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_064_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_065_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_066_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_067_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_068_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_069_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_070_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_071_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_072_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_073_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_074_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_075_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_076_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_077_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_078_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_079_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_080_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_081_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_082_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_083_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_084_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_085_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_086_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_087_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_088_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_089_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_090_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_091_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_092_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_093_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_094_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_095_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_096_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_097_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_098_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_099_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_100_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_101_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_102_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_103_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_104_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_105_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_106_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_107_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_108_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_109_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_110_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_111_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_112_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_113_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_114_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_115_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_116_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_117_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_118_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_119_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_120_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_121_tilt20_spd100_hz30.npz",
+      "전진 속도 100 (고른 속도 200)"
+    ],
+    [
+      "laps_us/lap_226_tilt20_spd200_hz30.npz",
+      "읽을 수 없음 ValueError"
+    ]
+  ],
+  "train_samples": 10926,
+  "val_samples": 2561,
+  "score_classes": [
+    "FWD",
+    "LEFT"
+  ],
+  "class_weights": [
+    0.7245358090185676,
+    5.0,
+    0.38358376632495433,
+    0.0
+  ],
+  "validation_score": "mean recall over score_classes on validation laps (no mirroring)",
+  "runs": {
+    "fuse_A_seed0": {
+      "config": "fuse_A",
+      "seed": 0,
+      "best": {
+        "epoch": 76,
+        "val_acc": 91.21436938695821,
+        "val_bacc": 91.68673116490828,
+        "recall": {
+          "FWD": 92.80742459396751,
+          "RIGHT": 0.0,
+          "LEFT": 90.56603773584905,
+          "STOP": null
+        },
+        "confusion": [
+          [
+            800,
+            2,
+            60,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            160,
+            0,
+            1536,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "val_bacc_us_shuffled": 90.47054896467189,
+        "checkpoint": "analysis\\us_fusion_spd200_v2\\fuse_A_seed0_best_val_bacc.pt"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8463568934920238,
+          "val_acc": 76.29832096837173,
+          "val_bacc": 77.68668191568533
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5981814735814145,
+          "val_acc": 85.43537680593518,
+          "val_bacc": 83.92922613054327
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4557903315763027,
+          "val_acc": 87.58297540023429,
+          "val_bacc": 85.4936413781027
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4246995191127933,
+          "val_acc": 87.93440062475597,
+          "val_bacc": 86.70024734054196
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4042674796274531,
+          "val_acc": 88.481062085123,
+          "val_bacc": 85.71533128310642
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4051283253738058,
+          "val_acc": 88.12963686060132,
+          "val_bacc": 87.01879405069386
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3878863704831977,
+          "val_acc": 88.59820382663021,
+          "val_bacc": 86.26015081206496
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.38745210184688456,
+          "val_acc": 87.03631393986724,
+          "val_bacc": 87.76211530884734
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.3832956891485125,
+          "val_acc": 88.481062085123,
+          "val_bacc": 88.3109705380204
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.3719058717377702,
+          "val_acc": 88.87153455681374,
+          "val_bacc": 87.72155310160662
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.3669994921363585,
+          "val_acc": 88.09058961343226,
+          "val_bacc": 88.55810587488509
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.36701897152683194,
+          "val_acc": 88.55915657946115,
+          "val_bacc": 88.48402683535437
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.35569837262407383,
+          "val_acc": 88.12963686060132,
+          "val_bacc": 88.53053999036905
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.35308599672470875,
+          "val_acc": 88.83248730964468,
+          "val_bacc": 87.46388390316508
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.35554995348579005,
+          "val_acc": 87.27059742288169,
+          "val_bacc": 87.93900210130018
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.34548959963851505,
+          "val_acc": 88.05154236626318,
+          "val_bacc": 88.38600720133083
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.33558896122968684,
+          "val_acc": 88.94962905115189,
+          "val_bacc": 88.69326763122183
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.3280009574186035,
+          "val_acc": 88.83248730964468,
+          "val_bacc": 89.20381790920632
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.3340933552959509,
+          "val_acc": 86.91917219836002,
+          "val_bacc": 88.21561857024034
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.3258190874380675,
+          "val_acc": 88.94962905115189,
+          "val_bacc": 88.80736166440485
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.3161410242319107,
+          "val_acc": 88.91058180398282,
+          "val_bacc": 88.86345105721665
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.31757729300107174,
+          "val_acc": 88.55915657946115,
+          "val_bacc": 88.82630893490347
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.30901151503387253,
+          "val_acc": 87.3877391643889,
+          "val_bacc": 88.54086864685024
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.3180368296497049,
+          "val_acc": 89.30105427567356,
+          "val_bacc": 88.3310806373944
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.31864900024313675,
+          "val_acc": 88.83248730964468,
+          "val_bacc": 88.77596528476995
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.29881131962725993,
+          "val_acc": 88.28582584927761,
+          "val_bacc": 88.70551153526245
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.31209211848806917,
+          "val_acc": 87.54392815306521,
+          "val_bacc": 88.51617563367333
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.30497948319939844,
+          "val_acc": 89.65247950019524,
+          "val_bacc": 88.39674626800333
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.2979001950102243,
+          "val_acc": 89.80866848887153,
+          "val_bacc": 88.0582946635731
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.2995644437465054,
+          "val_acc": 89.26200702850448,
+          "val_bacc": 89.29992229567046
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.2899892766747558,
+          "val_acc": 89.96485747754784,
+          "val_bacc": 89.77353565643742
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.28779315935415134,
+          "val_acc": 89.41819601718079,
+          "val_bacc": 89.3037527907893
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.2891763122806772,
+          "val_acc": 89.06677079265913,
+          "val_bacc": 89.20956365188461
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.29127710203678286,
+          "val_acc": 89.80866848887153,
+          "val_bacc": 89.42742306176947
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.27651685075453153,
+          "val_acc": 90.08199921905505,
+          "val_bacc": 89.49117344481898
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.28569284129386757,
+          "val_acc": 82.54588051542366,
+          "val_bacc": 85.34158440222387
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.27871804366334835,
+          "val_acc": 89.30105427567356,
+          "val_bacc": 89.50054447752046
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.281276259985235,
+          "val_acc": 89.69152674736432,
+          "val_bacc": 89.53864422361336
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.2642515919536178,
+          "val_acc": 89.34010152284264,
+          "val_bacc": 89.35888455982139
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.26230448732773465,
+          "val_acc": 88.1686841077704,
+          "val_bacc": 89.04492076347239
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.26373212401107043,
+          "val_acc": 89.88676298320968,
+          "val_bacc": 90.37061408308891
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.25959333359149467,
+          "val_acc": 89.76962124170245,
+          "val_bacc": 89.42646543798975
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.2610492664035301,
+          "val_acc": 88.0124951190941,
+          "val_bacc": 89.21223131812809
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.24368978631601,
+          "val_acc": 87.7001171417415,
+          "val_bacc": 88.97638226152432
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.24920963434970866,
+          "val_acc": 89.37914877001172,
+          "val_bacc": 89.47393621678414
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.25265655056600683,
+          "val_acc": 90.55056618508395,
+          "val_bacc": 89.95904106290769
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.2446490721831545,
+          "val_acc": 90.70675517376024,
+          "val_bacc": 89.1071663091538
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.24088781775786863,
+          "val_acc": 91.21436938695821,
+          "val_bacc": 90.37464978330343
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.24220935904491714,
+          "val_acc": 90.35532994923858,
+          "val_bacc": 90.23948802696668
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.2451155004009866,
+          "val_acc": 89.80866848887153,
+          "val_bacc": 89.96936971938888
+        },
+        {
+          "epoch": 51,
+          "train_loss": 0.2320095292831722,
+          "val_acc": 90.4724716907458,
+          "val_bacc": 90.75578404762948
+        },
+        {
+          "epoch": 52,
+          "train_loss": 0.22885989406478335,
+          "val_acc": 91.13627489262008,
+          "val_bacc": 90.60092260211005
+        },
+        {
+          "epoch": 53,
+          "train_loss": 0.23340572970129594,
+          "val_acc": 89.1058180398282,
+          "val_bacc": 90.46555564067768
+        },
+        {
+          "epoch": 54,
+          "train_loss": 0.22280700692133595,
+          "val_acc": 91.33151112846545,
+          "val_bacc": 90.71980475419166
+        },
+        {
+          "epoch": 55,
+          "train_loss": 0.23392442892692242,
+          "val_acc": 90.86294416243655,
+          "val_bacc": 90.79388379372236
+        },
+        {
+          "epoch": 56,
+          "train_loss": 0.22774356172273033,
+          "val_acc": 87.89535337758689,
+          "val_bacc": 89.35197598826774
+        },
+        {
+          "epoch": 57,
+          "train_loss": 0.22005221631094726,
+          "val_acc": 91.48770011714174,
+          "val_bacc": 90.40987665805717
+        },
+        {
+          "epoch": 58,
+          "train_loss": 0.2147712414724785,
+          "val_acc": 90.27723545490043,
+          "val_bacc": 90.72247242043514
+        },
+        {
+          "epoch": 59,
+          "train_loss": 0.2145709501285302,
+          "val_acc": 89.34010152284264,
+          "val_bacc": 90.32868384187717
+        },
+        {
+          "epoch": 60,
+          "train_loss": 0.21537042509394083,
+          "val_acc": 89.49629051151894,
+          "val_bacc": 90.38956135358754
+        },
+        {
+          "epoch": 61,
+          "train_loss": 0.2232844473369289,
+          "val_acc": 89.69152674736432,
+          "val_bacc": 90.5369670139649
+        },
+        {
+          "epoch": 62,
+          "train_loss": 0.20996490260313827,
+          "val_acc": 91.56579461147989,
+          "val_bacc": 91.38159118767237
+        },
+        {
+          "epoch": 63,
+          "train_loss": 0.20342317994749337,
+          "val_acc": 91.13627489262008,
+          "val_bacc": 90.9717282099549
+        },
+        {
+          "epoch": 64,
+          "train_loss": 0.20600055511060514,
+          "val_acc": 91.01913315111285,
+          "val_bacc": 91.4252314713479
+        },
+        {
+          "epoch": 65,
+          "train_loss": 0.20365596651943804,
+          "val_acc": 91.64388910581805,
+          "val_bacc": 91.24088889375301
+        },
+        {
+          "epoch": 66,
+          "train_loss": 0.2012785053131176,
+          "val_acc": 90.58961343225303,
+          "val_bacc": 91.300603576588
+        },
+        {
+          "epoch": 67,
+          "train_loss": 0.19916649014629118,
+          "val_acc": 89.14486528699726,
+          "val_bacc": 90.40946624786588
+        },
+        {
+          "epoch": 68,
+          "train_loss": 0.1979469818155668,
+          "val_acc": 90.0039047247169,
+          "val_bacc": 90.51610449590684
+        },
+        {
+          "epoch": 69,
+          "train_loss": 0.20465869107964443,
+          "val_acc": 90.23818820773135,
+          "val_bacc": 90.63594427176815
+        },
+        {
+          "epoch": 70,
+          "train_loss": 0.19401472157727906,
+          "val_acc": 90.51151893791489,
+          "val_bacc": 90.41445957186008
+        },
+        {
+          "epoch": 71,
+          "train_loss": 0.1979435267722049,
+          "val_acc": 91.64388910581805,
+          "val_bacc": 90.95565381079543
+        },
+        {
+          "epoch": 72,
+          "train_loss": 0.20557690054526803,
+          "val_acc": 91.52674736431081,
+          "val_bacc": 90.78163988968174
+        },
+        {
+          "epoch": 73,
+          "train_loss": 0.19092014055067336,
+          "val_acc": 91.29246388129637,
+          "val_bacc": 91.03260572166528
+        },
+        {
+          "epoch": 74,
+          "train_loss": 0.1924063609967455,
+          "val_acc": 90.9410386567747,
+          "val_bacc": 90.90989307446483
+        },
+        {
+          "epoch": 75,
+          "train_loss": 0.18109213386537037,
+          "val_acc": 89.61343225302616,
+          "val_bacc": 90.62062229129273
+        },
+        {
+          "epoch": 76,
+          "train_loss": 0.1845456729071182,
+          "val_acc": 91.21436938695821,
+          "val_bacc": 91.68673116490828
+        },
+        {
+          "epoch": 77,
+          "train_loss": 0.19672688192617127,
+          "val_acc": 90.86294416243655,
+          "val_bacc": 90.96502484349692
+        },
+        {
+          "epoch": 78,
+          "train_loss": 0.18344281047408345,
+          "val_acc": 90.08199921905505,
+          "val_bacc": 91.14553692597295
+        },
+        {
+          "epoch": 79,
+          "train_loss": 0.18356497102139288,
+          "val_acc": 91.44865286997266,
+          "val_bacc": 91.12200674167141
+        },
+        {
+          "epoch": 80,
+          "train_loss": 0.18003451745761068,
+          "val_acc": 89.80866848887153,
+          "val_bacc": 90.82507496826162
+        }
+      ],
+      "training_seconds": 52.6636651000008
+    }
+  }
+}

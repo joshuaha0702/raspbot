@@ -1,0 +1,182 @@
+{
+  "onnx": "w10_policy_us_fuse_C_seed1_ep77.onnx",
+  "inputs": {
+    "image": [
+      1,
+      30,
+      32,
+      32
+    ],
+    "ultrasonic": [
+      1,
+      10
+    ]
+  },
+  "stack": 61,
+  "_stack_note": "예전 주행 스크립트(입력 1개)가 시작 전 채널 검사에서 멈추도록 기록 창 길이(61)를 적음. 입력 2개를 넣는 주행 스크립트로 돌릴 것",
+  "frame_offsets": [
+    60,
+    39,
+    26,
+    17,
+    11,
+    7,
+    4,
+    2,
+    1,
+    0
+  ],
+  "frame_offsets_sec": [
+    2.0,
+    1.3,
+    0.867,
+    0.567,
+    0.367,
+    0.233,
+    0.133,
+    0.067,
+    0.033,
+    0.0
+  ],
+  "ultrasonic_offsets": [
+    60,
+    39,
+    26,
+    17,
+    11,
+    7,
+    4,
+    2,
+    1,
+    0
+  ],
+  "history_frames": 61,
+  "preprocess": "camera BGR -> cv2.resize(32x32, INTER_AREA) -> RGB -> CHW uint8; keep the last 61 control-step frames; take frames [60, 39, 26, 17, 11, 7, 4, 2, 1, 0] steps ago (oldest->newest) -> (30,32,32) float32 / 255; before start, fill history with standing frames",
+  "ultrasonic_preprocess": {
+    "source": "Ctrl_Ulatist_Switch(1); read_data_array(0x1b,1)[0] << 8 | read_data_array(0x1a,1)[0] [mm], -1 on failure",
+    "per_control_step": "raw<0 -> last valid (none yet -> 1000) -> median of last 3 -> clip 0..1000 -> /1000  (= UltrasonicFilter in notebooks/W10_train_us_fusion.py)",
+    "history": "keep the filtered values of the last 61 steps; take [60, 39, 26, 17, 11, 7, 4, 2, 1, 0] steps ago (oldest->newest)",
+    "median": 3,
+    "clip_mm": 1000.0
+  },
+  "control_hz": 30,
+  "action_names": [
+    "FWD",
+    "RIGHT",
+    "LEFT",
+    "STOP"
+  ],
+  "collect_config": {
+    "control_hz": 30,
+    "img_w": 32,
+    "img_h": 32,
+    "camera_pan": 135,
+    "camera_tilt": 20,
+    "speed_forward": 100,
+    "turn_outer": 100,
+    "turn_inner": 0,
+    "action_names": [
+      "forward",
+      "right",
+      "left",
+      "stop"
+    ],
+    "ultrasonic": "front distance [mm], -1 = read failure"
+  },
+  "train_preprocess": {
+    "DROP_STOP": true,
+    "timeline": "stop frames removed, pre-start standing frames kept"
+  },
+  "model_config": "fuse_C",
+  "best_epoch": 77,
+  "seed": 1,
+  "selection": "val_bacc",
+  "val_acc": 92.24364592462751,
+  "val_balanced_acc": 92.23299401418859,
+  "val_bacc_us_shuffled": 89.48164535914869,
+  "validation_score": "mean recall over score_classes on validation laps (no mirroring)",
+  "score_classes": [
+    "FWD",
+    "LEFT"
+  ],
+  "train_samples": 9350,
+  "val_samples": 2282,
+  "split": {
+    "seed": 0,
+    "train_laps": [
+      "laps_us/lap_061_tilt20_spd100_hz30.npz",
+      "laps_us/lap_063_tilt20_spd100_hz30.npz",
+      "laps_us/lap_065_tilt20_spd100_hz30.npz",
+      "laps_us/lap_066_tilt20_spd100_hz30.npz",
+      "laps_us/lap_067_tilt20_spd100_hz30.npz",
+      "laps_us/lap_068_tilt20_spd100_hz30.npz",
+      "laps_us/lap_069_tilt20_spd100_hz30.npz",
+      "laps_us/lap_071_tilt20_spd100_hz30.npz",
+      "laps_us/lap_072_tilt20_spd100_hz30.npz",
+      "laps_us/lap_073_tilt20_spd100_hz30.npz",
+      "laps_us/lap_075_tilt20_spd100_hz30.npz",
+      "laps_us/lap_077_tilt20_spd100_hz30.npz",
+      "laps_us/lap_078_tilt20_spd100_hz30.npz",
+      "laps_us/lap_079_tilt20_spd100_hz30.npz",
+      "laps_us/lap_080_tilt20_spd100_hz30.npz",
+      "laps_us/lap_081_tilt20_spd100_hz30.npz",
+      "laps_us/lap_082_tilt20_spd100_hz30.npz",
+      "laps_us/lap_083_tilt20_spd100_hz30.npz",
+      "laps_us/lap_084_tilt20_spd100_hz30.npz",
+      "laps_us/lap_085_tilt20_spd100_hz30.npz",
+      "laps_us/lap_086_tilt20_spd100_hz30.npz",
+      "laps_us/lap_088_tilt20_spd100_hz30.npz",
+      "laps_us/lap_089_tilt20_spd100_hz30.npz",
+      "laps_us/lap_090_tilt20_spd100_hz30.npz",
+      "laps_us/lap_091_tilt20_spd100_hz30.npz",
+      "laps_us/lap_092_tilt20_spd100_hz30.npz",
+      "laps_us/lap_094_tilt20_spd100_hz30.npz",
+      "laps_us/lap_095_tilt20_spd100_hz30.npz",
+      "laps_us/lap_096_tilt20_spd100_hz30.npz",
+      "laps_us/lap_097_tilt20_spd100_hz30.npz",
+      "laps_us/lap_098_tilt20_spd100_hz30.npz",
+      "laps_us/lap_100_tilt20_spd100_hz30.npz",
+      "laps_us/lap_101_tilt20_spd100_hz30.npz",
+      "laps_us/lap_102_tilt20_spd100_hz30.npz",
+      "laps_us/lap_104_tilt20_spd100_hz30.npz",
+      "laps_us/lap_105_tilt20_spd100_hz30.npz",
+      "laps_us/lap_106_tilt20_spd100_hz30.npz",
+      "laps_us/lap_107_tilt20_spd100_hz30.npz",
+      "laps_us/lap_109_tilt20_spd100_hz30.npz",
+      "laps_us/lap_110_tilt20_spd100_hz30.npz",
+      "laps_us/lap_111_tilt20_spd100_hz30.npz",
+      "laps_us/lap_112_tilt20_spd100_hz30.npz",
+      "laps_us/lap_113_tilt20_spd100_hz30.npz",
+      "laps_us/lap_114_tilt20_spd100_hz30.npz",
+      "laps_us/lap_115_tilt20_spd100_hz30.npz",
+      "laps_us/lap_117_tilt20_spd100_hz30.npz",
+      "laps_us/lap_118_tilt20_spd100_hz30.npz",
+      "laps_us/lap_119_tilt20_spd100_hz30.npz",
+      "laps_us/lap_120_tilt20_spd100_hz30.npz",
+      "laps_us/lap_121_tilt20_spd100_hz30.npz"
+    ],
+    "val_laps": [
+      "laps_us/lap_060_tilt20_spd100_hz30.npz",
+      "laps_us/lap_062_tilt20_spd100_hz30.npz",
+      "laps_us/lap_064_tilt20_spd100_hz30.npz",
+      "laps_us/lap_070_tilt20_spd100_hz30.npz",
+      "laps_us/lap_074_tilt20_spd100_hz30.npz",
+      "laps_us/lap_076_tilt20_spd100_hz30.npz",
+      "laps_us/lap_087_tilt20_spd100_hz30.npz",
+      "laps_us/lap_093_tilt20_spd100_hz30.npz",
+      "laps_us/lap_099_tilt20_spd100_hz30.npz",
+      "laps_us/lap_103_tilt20_spd100_hz30.npz",
+      "laps_us/lap_108_tilt20_spd100_hz30.npz",
+      "laps_us/lap_116_tilt20_spd100_hz30.npz"
+    ]
+  },
+  "source_checkpoint": "analysis/us_fusion/fuse_C_seed1_best_val_bacc.pt",
+  "source_checkpoint_sha256": "6e50d41f16afccdba6315c6a0067e9b1d4a03aa6c148523c43c170ae9c83f132",
+  "onnx_validation": {
+    "ir_version": 9,
+    "opset": 20,
+    "max_abs_diff": 3.814697265625e-06,
+    "test_samples": 16,
+    "argmax_matches": true
+  }
+}
