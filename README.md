@@ -173,6 +173,24 @@ python3 drive/drive_policy_30fps.py model/w10_policy_stack10_longer_seed0_ep78_v
 
 - 로봇의 onnxruntime(1.18)은 ONNX IR 10·opset 20 까지만 읽습니다. ⑩ 셀이 자동으로 맞추고 검사하므로 `[경고] opset` 이 안 나오면 됩니다.
 
+### TP1 3바퀴 주행 (`drive/drive_policy_1207.py`)
+
+`laps/`(30Hz) 로 학습한 10장 모델을 TP1 규칙대로 돌리는 스크립트입니다. 자세한 설명은 파일 맨 위 주석에 있습니다.
+
+- 카메라: 640x480 MJPG (`laps/` 수집 노트북과 같은 모드. `drive_policy_30fps.py` 는 1280x720 이라 학습 화면과 다름)
+- 카메라 각도: `--pan` / `--tilt` (기본 90 / 20). 모델 JSON 의 수집 기록값(115 / 0)은 쓰지 않음
+- 랩: Enter = 시작 부저 + 출발 → 코너 12개(3바퀴) 뒤 전진 0.6초에 종료 부저 + 정지. 코너 세기·종료 기준은 모두 초 단위
+- 모델을 안 적으면 `model/w10_policy_stack10_longer_seed0_ep78_val_bacc.onnx` 사용
+
+```bash
+python3 drive/drive_policy_1207.py --view-check        # 출발선에서 화면이 학습 데이터와 같은지 확인 (바퀴 안 돎)
+python3 drive/drive_policy_1207.py --laps 1 --log      # 1바퀴 시험: 부저 순간 앞바퀴가 시작선을 넘었는지 확인
+python3 drive/drive_policy_1207.py --log               # 3바퀴
+python3 drive/drive_policy_1207.py --show runs/기록.npz # 코너·부저·타이밍 요약 (--end-sec 등 다른 기준으로 다시 세기)
+```
+
+로봇에는 스크립트와 함께 `model/` 의 모델 `.onnx`·`.json` 과 `view_ref_laps_hz30.npz`(화면 확인 기준)를 올립니다.
+
 ## 문제 해결
 
 | 증상 | 해결 |

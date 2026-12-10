@@ -1,0 +1,89 @@
+{
+  "onnx": "w10_policy_span2s_seed2_ep73_val_bacc.onnx",
+  "input_name": "input",
+  "stack": 61,
+  "_stack_note": "예전 주행 스크립트가 연속 10장으로 잘못 쌓지 않도록 기록 창 길이(61)를 적음 → 채널 수 검사에서 멈춤. frame_offsets 를 아는 drive/drive_policy_1207_2s.py 로 주행",
+  "frame_offsets": [
+    60,
+    39,
+    26,
+    17,
+    11,
+    7,
+    4,
+    2,
+    1,
+    0
+  ],
+  "frame_offsets_sec": [
+    2.0,
+    1.3,
+    0.867,
+    0.567,
+    0.367,
+    0.233,
+    0.133,
+    0.067,
+    0.033,
+    0.0
+  ],
+  "history_frames": 61,
+  "input_shape": [
+    1,
+    30,
+    32,
+    32
+  ],
+  "preprocess": "camera BGR -> cv2.resize(32x32, INTER_AREA) -> RGB -> CHW uint8; keep the last 61 control-step frames; take frames [60, 39, 26, 17, 11, 7, 4, 2, 1, 0] steps ago (oldest->newest) -> (30,32,32) float32 / 255; before start, fill history with standing frames",
+  "control_hz": 30,
+  "action_names": [
+    "FWD",
+    "RIGHT",
+    "LEFT",
+    "STOP"
+  ],
+  "collect_config": {
+    "control_hz": 30,
+    "img_w": 32,
+    "img_h": 32,
+    "camera_pan": 115,
+    "camera_tilt": 0,
+    "speed_forward": 100,
+    "turn_outer": 100,
+    "turn_inner": 0,
+    "action_names": [
+      "forward",
+      "right",
+      "left",
+      "stop"
+    ]
+  },
+  "train_preprocess": {
+    "DROP_STOP": true,
+    "timeline": "stop frames removed (pre-start standing frames kept); missing history = oldest frame"
+  },
+  "best_epoch": 73,
+  "seed": 2,
+  "experiment": {
+    "name": "longer",
+    "lr": 0.0003,
+    "epochs": 80,
+    "scheduler": "constant"
+  },
+  "selection": "val_bacc",
+  "val_acc": 89.25415341109932,
+  "val_balanced_acc": 90.32524256939327,
+  "validation_score": "mean recall of FWD RIGHT LEFT on original plus mirrored validation",
+  "train_samples": 10766,
+  "val_samples": 2829,
+  "split_source": "analysis\\hyperparameter_comparison_mirrored_val_stack10\\split.json",
+  "source_checkpoint": "analysis\\span2s_comparison\\span2s_seed2_best_val_bacc.pt",
+  "source_checkpoint_sha256": "4a1dbc8db83cfcbd689f1d7015de9a1ede9e41bf354b2c1f9c1ac1357c30ca9f",
+  "onnx_validation": {
+    "ir_version": 9,
+    "opset": 20,
+    "max_abs_diff": 1.9073486328125e-05,
+    "original_and_mirrored_test_samples": 32,
+    "argmax_matches": true
+  }
+}
