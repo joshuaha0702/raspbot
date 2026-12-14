@@ -1,0 +1,44 @@
+{
+  "rgb_seed0": {
+    "samples": 2282,
+    "actions_exact": true,
+    "state_carry_changes_output": true,
+    "START_reset_exact": true,
+    "max_logit_error": 2.193450927734375e-05
+  },
+  "rgb_us_seed0": {
+    "samples": 2282,
+    "actions_exact": true,
+    "state_carry_changes_output": true,
+    "START_reset_exact": true,
+    "max_logit_error": 2.8133392333984375e-05
+  },
+  "rgb_seed1": {
+    "samples": 2282,
+    "actions_exact": true,
+    "state_carry_changes_output": true,
+    "START_reset_exact": true,
+    "max_logit_error": 2.193450927734375e-05
+  },
+  "rgb_us_seed1": {
+    "samples": 2282,
+    "actions_exact": true,
+    "state_carry_changes_output": true,
+    "START_reset_exact": true,
+    "max_logit_error": 2.9087066650390625e-05
+  },
+  "rgb_seed2": {
+    "samples": 2282,
+    "actions_exact": true,
+    "state_carry_changes_output": true,
+    "START_reset_exact": true,
+    "max_logit_error": 2.384185791015625e-05
+  },
+  "rgb_us_seed2": {
+    "samples": 2282,
+    "actions_exact": true,
+    "state_carry_changes_output": true,
+    "START_reset_exact": true,
+    "max_logit_error": 4.9591064453125e-05
+  }
+}

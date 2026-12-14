@@ -1,0 +1,134 @@
+{
+  "rgb_seed0": {
+    "seed": 0,
+    "variant": "rgb",
+    "epoch": 66,
+    "score": 88.27653053837307,
+    "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_seed0_ep66_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v4_noflip_rgb_seed0_ep66_20261211.json",
+    "sha256": {
+      "onnx": "14173b584e91deaad00d4a023094e222270f4eb33ce813812a4c733c22815288",
+      "json": "da7b63536adea1af7365fa7a415daa3e360e87a056857c5e12866eca3a5cc925"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 7.62939453125e-06,
+      "cpu_median_ms": 0.07301988080143929,
+      "cpu_p95_ms": 0.07694652304053307,
+      "ir": 9,
+      "opset": 20,
+      "max_logit_error_vs_cuda": 0.0006504058837890625
+    }
+  },
+  "rgb_us_seed0": {
+    "seed": 0,
+    "variant": "rgb_us",
+    "epoch": 74,
+    "score": 88.80420531053178,
+    "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed0_ep74_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed0_ep74_20261211.json",
+    "sha256": {
+      "onnx": "3e53eda1ef8f4bd140b00aeebc492a74d983aacb19b544bc10ee82ba2a612221",
+      "json": "4f1ba373f26a74f5de353cb7ced08334aaef0f1f1271dc062d0586a23f997b76"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 5.7220458984375e-06,
+      "max_logit_error_vs_cuda": 0.0012121200561523438,
+      "cpu_median_ms": 0.07680896669626236,
+      "cpu_p95_ms": 0.0811637844890356,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_seed1": {
+    "seed": 1,
+    "variant": "rgb",
+    "epoch": 56,
+    "score": 87.74302399472325,
+    "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_seed1_ep56_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v4_noflip_rgb_seed1_ep56_20261211.json",
+    "sha256": {
+      "onnx": "648e7de29a4c5f7e8daacb8076959e3c42b1dedfe244deac70aa575a8f703f63",
+      "json": "d0ed33e7efd10ba11e1ce2d6d0761b1b8cb44fb599282ed4ed7cb30d258c56ec"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 7.62939453125e-06,
+      "max_logit_error_vs_cuda": 0.0005462169647216797,
+      "cpu_median_ms": 0.07130298763513565,
+      "cpu_p95_ms": 0.07521440275013447,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed1": {
+    "seed": 1,
+    "variant": "rgb_us",
+    "epoch": 80,
+    "score": 88.75835552087774,
+    "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed1_ep80_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed1_ep80_20261211.json",
+    "sha256": {
+      "onnx": "da2e63f1512a2313821aef0039a954eeeee3bcc29d61aa75d704586858d4209c",
+      "json": "c2f75875fcca169b00240dded6a6d37bc0d4324dff66c1250a3505500f4896f8"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 6.67572021484375e-06,
+      "max_logit_error_vs_cuda": 0.0002968311309814453,
+      "cpu_median_ms": 0.07436191663146019,
+      "cpu_p95_ms": 0.07830583490431309,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_seed2": {
+    "seed": 2,
+    "variant": "rgb",
+    "epoch": 80,
+    "score": 87.96141378228589,
+    "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_seed2_ep80_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v4_noflip_rgb_seed2_ep80_20261211.json",
+    "sha256": {
+      "onnx": "1cfba6f77f31071cd0743738347f2657c9079de3616daee65ced667f55c2d762",
+      "json": "c4ea6c765140547b922d1ad6fb7bfdc0b14f06a6c1c426862a0b561dd243ff87"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 7.62939453125e-06,
+      "max_logit_error_vs_cuda": 0.0024003982543945312,
+      "cpu_median_ms": 0.0731050968170166,
+      "cpu_p95_ms": 0.07732566446065903,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed2": {
+    "seed": 2,
+    "variant": "rgb_us",
+    "epoch": 74,
+    "score": 88.6449376201546,
+    "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed2_ep74_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed2_ep74_20261211.json",
+    "sha256": {
+      "onnx": "6db8cba353aa0189aa0f54dfc332014f3e533ce4d4bd28b2c5fc7b2db9ffb30c",
+      "json": "17489468e5c2840f5aba873cf92d231de97ce732285a5cf5590553bedaa086fe"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 6.67572021484375e-06,
+      "max_logit_error_vs_cuda": 0.0008451938629150391,
+      "cpu_median_ms": 0.07445598021149635,
+      "cpu_p95_ms": 0.07858728058636189,
+      "ir": 9,
+      "opset": 20
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "rgb_seed0": {
+    "seed": 0,
+    "variant": "rgb",
+    "epoch": 61,
+    "score": 87.85483313089713,
+    "onnx": "pi_spd100_stateful_gru_v2_rgb_seed0_ep61_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v2_rgb_seed0_ep61_20261211.json",
+    "sha256": {
+      "onnx": "f7357aa3af1571dc6e6a6733d2c5b72ac2096f7b47ca319e030faf51a092d6d0",
+      "json": "2b62f7c4051632c2edaf464944b6e87584c0dc05d908819397e97679b2755cd8"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 0.0009136199951171875,
+      "cpu_median_ms": 0.07127877324819565,
+      "cpu_p95_ms": 0.07508667185902596,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed0": {
+    "seed": 0,
+    "variant": "rgb_us",
+    "epoch": 71,
+    "score": 88.64212228219338,
+    "onnx": "pi_spd100_stateful_gru_v2_rgb_us_seed0_ep71_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v2_rgb_us_seed0_ep71_20261211.json",
+    "sha256": {
+      "onnx": "117c654876244952ccece956bf3ae6cbfd678b510e99d4037a2b1d61492908ee",
+      "json": "21dc22609495eca44f5f7df3eb22d60d0792ff6bc2f25aedd7377314ac7ff467"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 0.0004634857177734375,
+      "cpu_median_ms": 0.07413187995553017,
+      "cpu_p95_ms": 0.07805060595273972,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_seed1": {
+    "seed": 1,
+    "variant": "rgb",
+    "epoch": 70,
+    "score": 86.84332242054714,
+    "onnx": "pi_spd100_stateful_gru_v2_rgb_seed1_ep70_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v2_rgb_seed1_ep70_20261211.json",
+    "sha256": {
+      "onnx": "e3e75d28057d076db82efc08fe831a30d732eacf17e670042922741b88870fd2",
+      "json": "02f1a570c1f16febe139f65dafa632cc0acb1dd207733d1dc6828fb5e470dfa1"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 0.0004444122314453125,
+      "cpu_median_ms": 0.07308507338166237,
+      "cpu_p95_ms": 0.07713004015386105,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed1": {
+    "seed": 1,
+    "variant": "rgb_us",
+    "epoch": 75,
+    "score": 88.90575857270409,
+    "onnx": "pi_spd100_stateful_gru_v2_rgb_us_seed1_ep75_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v2_rgb_us_seed1_ep75_20261211.json",
+    "sha256": {
+      "onnx": "15408c9fdf535388a806b354b4d8244c35ec55fc72134531f887fe1b30c01034",
+      "json": "45f1c755f452f82591ade2b1e5462cd1aade7d316de60be8a05201920c0ba96d"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 0.00042724609375,
+      "cpu_median_ms": 0.07456494495272636,
+      "cpu_p95_ms": 0.07843654602766037,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_seed2": {
+    "seed": 2,
+    "variant": "rgb",
+    "epoch": 65,
+    "score": 88.35938191266017,
+    "onnx": "pi_spd100_stateful_gru_v2_rgb_seed2_ep65_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v2_rgb_seed2_ep65_20261211.json",
+    "sha256": {
+      "onnx": "199d707d938671bbcf14fda8970d72b40367e41aae6667174d9645b98117a34c",
+      "json": "2b0551ea52ebf5e0258518fdfd3bd68051fcd0a0587aa7dfa04404d6b710ca18"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 0.00024509429931640625,
+      "cpu_median_ms": 0.0715102069079876,
+      "cpu_p95_ms": 0.07880576886236668,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed2": {
+    "seed": 2,
+    "variant": "rgb_us",
+    "epoch": 64,
+    "score": 87.71647937966038,
+    "onnx": "pi_spd100_stateful_gru_v2_rgb_us_seed2_ep64_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v2_rgb_us_seed2_ep64_20261211.json",
+    "sha256": {
+      "onnx": "b072ae401010a3e9cf4c881c9c71fa57555325ed77cb3746c20ac1e1b2369d92",
+      "json": "08d612fbc588ba774e9b9bbc384c7bb1ff8689e0d80bcd5a8246c468cdc87c0e"
+    },
+    "validation": {
+      "n": 3609,
+      "actions_exact": true,
+      "max_logit_error": 0.00020885467529296875,
+      "cpu_median_ms": 0.07430091500282288,
+      "cpu_p95_ms": 0.0782448798418045,
+      "ir": 9,
+      "opset": 20
+    }
+  }
+}

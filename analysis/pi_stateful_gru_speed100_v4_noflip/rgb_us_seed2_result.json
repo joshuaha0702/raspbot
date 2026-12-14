@@ -1,0 +1,22 @@
+{
+  "seed": 2,
+  "variant": "rgb_us",
+  "epoch": 74,
+  "score": 88.6449376201546,
+  "onnx": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed2_ep74_20261211.onnx",
+  "json": "pi_spd100_stateful_gru_v4_noflip_rgb_us_seed2_ep74_20261211.json",
+  "sha256": {
+    "onnx": "6db8cba353aa0189aa0f54dfc332014f3e533ce4d4bd28b2c5fc7b2db9ffb30c",
+    "json": "17489468e5c2840f5aba873cf92d231de97ce732285a5cf5590553bedaa086fe"
+  },
+  "validation": {
+    "n": 3609,
+    "actions_exact": true,
+    "max_logit_error": 6.67572021484375e-06,
+    "max_logit_error_vs_cuda": 0.0008451938629150391,
+    "cpu_median_ms": 0.07445598021149635,
+    "cpu_p95_ms": 0.07858728058636189,
+    "ir": 9,
+    "opset": 20
+  }
+}

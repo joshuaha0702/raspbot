@@ -1,0 +1,21 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 80,
+  "lr": 0.0003,
+  "optimizer": "Adam",
+  "tbptt_steps": 60,
+  "gradient_clip": 5,
+  "sequence_batch": 1,
+  "lap_order": "seeded shuffle per epoch, steps chronological",
+  "hidden_reset": "START/lap only; chunk detach preserves numeric state",
+  "augmentation": "no horizontal flip; gain/bias, translation up to 4 pixels, pixel noise",
+  "mirror_class_weights": false,
+  "mlp_head_width": 32,
+  "final_conv_kernel": 3,
+  "image_size": 64,
+  "fair_comparison_limit": "Temporal sequence training changes sample ordering and optimizer-step grouping from independent-window batches of64."
+}

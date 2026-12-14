@@ -1,0 +1,484 @@
+{
+  "onnx": "pi_spd100_stateful_gru_v3_rgb_seed2_ep7_20261211.onnx",
+  "architecture": "CNN84 -> single forward GRU64 -> linear4",
+  "stateful": true,
+  "recurrent": true,
+  "hidden_input": "hidden",
+  "hidden_output": "next_hidden",
+  "inputs": {
+    "image": [
+      1,
+      3,
+      32,
+      32
+    ],
+    "hidden": [
+      1,
+      1,
+      64
+    ]
+  },
+  "outputs": {
+    "logits": [
+      1,
+      4
+    ],
+    "next_hidden": [
+      1,
+      1,
+      64
+    ]
+  },
+  "stack": 1,
+  "frame_offsets": [
+    0
+  ],
+  "history_frames": 1,
+  "control_hz": 30,
+  "action_names": [
+    "FWD",
+    "RIGHT",
+    "LEFT",
+    "STOP"
+  ],
+  "collect_config": {
+    "control_hz": 30,
+    "img_w": 32,
+    "img_h": 32,
+    "camera_pan": 135,
+    "camera_tilt": 20,
+    "speed_forward": 100,
+    "turn_outer": 100,
+    "turn_inner": 0,
+    "action_names": [
+      "forward",
+      "right",
+      "left",
+      "stop"
+    ],
+    "ultrasonic": "front distance [mm], -1 = read failure"
+  },
+  "split": {
+    "seed": 20261211,
+    "old_train_laps": [],
+    "old_val_laps": [
+      "pi_snapshot_20261210/human_laps/lap_060_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_062_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_064_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_070_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_074_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_076_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_087_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_093_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_099_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_103_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_108_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_116_tilt20_spd100_hz30.npz"
+    ],
+    "new_train_laps": [
+      "pi_snapshot_20261210/human_laps/lap_120_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_121_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_123_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_124_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_126_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_127_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_128_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_129_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_130_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_133_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_134_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_135_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_136_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_137_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_138_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_139_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_140_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_141_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_142_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_143_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_144_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_145_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_146_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_147_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_148_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_149_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_150_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_151_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_152_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_153_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_154_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_155_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_159_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_161_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_162_tilt20_spd100_hz30.npz"
+    ],
+    "new_val_laps": [
+      "pi_snapshot_20261210/human_laps/lap_122_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_125_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_131_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_132_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_156_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_157_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_158_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_160_tilt20_spd100_hz30.npz"
+    ],
+    "train_laps": [
+      "pi_snapshot_20261210/human_laps/lap_120_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_121_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_123_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_124_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_126_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_127_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_128_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_129_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_130_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_133_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_134_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_135_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_136_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_137_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_138_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_139_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_140_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_141_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_142_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_143_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_144_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_145_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_146_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_147_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_148_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_149_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_150_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_151_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_152_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_153_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_154_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_155_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_159_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_161_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_162_tilt20_spd100_hz30.npz"
+    ],
+    "val_laps": [
+      "pi_snapshot_20261210/human_laps/lap_060_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_062_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_064_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_070_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_074_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_076_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_087_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_093_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_099_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_103_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_108_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_116_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_122_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_125_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_131_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_132_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_156_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_157_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_158_tilt20_spd100_hz30.npz",
+      "pi_snapshot_20261210/human_laps/lap_160_tilt20_spd100_hz30.npz"
+    ]
+  },
+  "train_preprocess": {
+    "DROP_STOP": true,
+    "DUP_THRESHOLD": 0.5
+  },
+  "seed": 2,
+  "best_epoch": 7,
+  "val_balanced_acc": 82.79669650003638,
+  "hidden_lifecycle": "Reset once at START. Feed next_hidden back as hidden at every control step, including duplicate observations.",
+  "preprocess": "BGR INTER_AREA32x32 -> RGB CHW uint8 -> float32 /255",
+  "startup": "First START image processed once with zero hidden. Ignore Enter-wait. No image replication.",
+  "train_protocol": "Chronological moving observations. STOP compression. TBPTT60 steps with hidden.detach between chunks, numeric state carried until lap end. Duplicate targets masked only in loss.",
+  "parameter_count": 90216,
+  "validation": {
+    "n": 3609,
+    "actions_exact": true,
+    "max_logit_error": 0.0004825592041015625,
+    "cpu_median_ms": 0.07316609844565392,
+    "cpu_p95_ms": 0.07719649001955986,
+    "ir": 9,
+    "opset": 20
+  },
+  "raw_action_mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2,
+    "5": 1
+  },
+  "finetune": {
+    "source_checkpoint": "analysis/pi_stateful_gru_speed100_20261210/rgb_seed2_best.pt",
+    "source_checkpoint_sha256": "551aa38a016284d7cef9541759ccc3aea3ecc3088317e83579303f2cfd5466b4",
+    "train_laps": 35,
+    "old_train_laps": 0,
+    "learning_rate": 0.0001,
+    "best_finetune_epoch": 7,
+    "baseline_metrics": {
+      "old": {
+        "n": 2282,
+        "accuracy": 91.06047326906223,
+        "fwd_left_mean_recall": 91.28185350773475,
+        "recall": {
+          "FWD": 86.51591289782245,
+          "RIGHT": null,
+          "LEFT": 96.04779411764706,
+          "STOP": null
+        },
+        "support": [
+          1194,
+          0,
+          1088,
+          0
+        ],
+        "confusion": [
+          [
+            1033,
+            0,
+            161,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            1045,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "new": {
+        "n": 1327,
+        "accuracy": 77.24189902034665,
+        "fwd_left_mean_recall": 79.29661160833393,
+        "recall": {
+          "FWD": 86.2475442043222,
+          "RIGHT": 0.0,
+          "LEFT": 72.34567901234568,
+          "STOP": null
+        },
+        "support": [
+          509,
+          8,
+          810,
+          0
+        ],
+        "confusion": [
+          [
+            439,
+            0,
+            70,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            224,
+            0,
+            586,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "combined": {
+        "n": 3609,
+        "accuracy": 85.97949570518149,
+        "fwd_left_mean_recall": 86.18413114648607,
+        "recall": {
+          "FWD": 86.43570170287728,
+          "RIGHT": 0.0,
+          "LEFT": 85.93256059009484,
+          "STOP": null
+        },
+        "support": [
+          1703,
+          8,
+          1898,
+          0
+        ],
+        "confusion": [
+          [
+            1472,
+            0,
+            231,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            267,
+            0,
+            1631,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "selected_metrics": {
+      "old": {
+        "n": 2282,
+        "accuracy": 76.51183172655566,
+        "fwd_left_mean_recall": 77.49732116464676,
+        "recall": {
+          "FWD": 56.28140703517588,
+          "RIGHT": null,
+          "LEFT": 98.71323529411765,
+          "STOP": null
+        },
+        "support": [
+          1194,
+          0,
+          1088,
+          0
+        ],
+        "confusion": [
+          [
+            672,
+            20,
+            502,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            1074,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "new": {
+        "n": 1327,
+        "accuracy": 84.09947249434815,
+        "fwd_left_mean_recall": 82.79669650003638,
+        "recall": {
+          "FWD": 74.85265225933202,
+          "RIGHT": 0.0,
+          "LEFT": 90.74074074074075,
+          "STOP": null
+        },
+        "support": [
+          509,
+          8,
+          810,
+          0
+        ],
+        "confusion": [
+          [
+            381,
+            0,
+            128,
+            0
+          ],
+          [
+            6,
+            0,
+            2,
+            0
+          ],
+          [
+            75,
+            0,
+            735,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "combined": {
+        "n": 3609,
+        "accuracy": 79.30174563591022,
+        "fwd_left_mean_recall": 78.57145729936695,
+        "recall": {
+          "FWD": 61.83206106870229,
+          "RIGHT": 0.0,
+          "LEFT": 95.31085353003161,
+          "STOP": null
+        },
+        "support": [
+          1703,
+          8,
+          1898,
+          0
+        ],
+        "confusion": [
+          [
+            1053,
+            20,
+            630,
+            0
+          ],
+          [
+            6,
+            0,
+            2,
+            0
+          ],
+          [
+            89,
+            0,
+            1809,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

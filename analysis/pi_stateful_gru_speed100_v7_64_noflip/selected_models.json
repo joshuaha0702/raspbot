@@ -1,0 +1,134 @@
+{
+  "rgb_seed0": {
+    "seed": 0,
+    "variant": "rgb",
+    "epoch": 49,
+    "score": 93.64297626492748,
+    "onnx": "pi_spd100_stateful_gru_v7_64_noflip_rgb_seed0_ep49_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v7_64_noflip_rgb_seed0_ep49_20261211.json",
+    "sha256": {
+      "onnx": "dd49e476a4b16ef73dd615c82b8f47218b667238f1395324281cd5a884f2d618",
+      "json": "62a4cfe7a4711979c0315d6afc473f4d47abb578e7796f4e0cb37ceb87975369"
+    },
+    "validation": {
+      "n": 1832,
+      "actions_exact": true,
+      "max_logit_error": 5.7220458984375e-06,
+      "max_logit_error_vs_cuda": 1.33514404296875e-05,
+      "cpu_median_ms": 0.3465404734015465,
+      "cpu_p95_ms": 0.35204109735786915,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed0": {
+    "seed": 0,
+    "variant": "rgb_us",
+    "epoch": 61,
+    "score": 94.03508641313519,
+    "onnx": "pi_spd100_stateful_gru_v7_64_noflip_rgb_us_seed0_ep61_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v7_64_noflip_rgb_us_seed0_ep61_20261211.json",
+    "sha256": {
+      "onnx": "4eed14bbe5532c03238c0f483584942d0510b21c9692106e8f4e7158756af21b",
+      "json": "6898a9e5b263ea37e991fb542d926367fb2be872d12371a02c0dbc39472907fa"
+    },
+    "validation": {
+      "n": 1832,
+      "actions_exact": true,
+      "max_logit_error": 4.76837158203125e-06,
+      "max_logit_error_vs_cuda": 2.002716064453125e-05,
+      "cpu_median_ms": 0.3569703549146652,
+      "cpu_p95_ms": 0.3639959031715989,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_seed1": {
+    "seed": 1,
+    "variant": "rgb",
+    "epoch": 18,
+    "score": 93.58527651210578,
+    "onnx": "pi_spd100_stateful_gru_v7_64_noflip_rgb_seed1_ep18_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v7_64_noflip_rgb_seed1_ep18_20261211.json",
+    "sha256": {
+      "onnx": "020a6896b4afa07baccf7f14fc2f2281e4c108cfd1b496cf4fd2b20b36af2372",
+      "json": "d8d31dbd9cab9ac61765514ebf67ede3d137d8dbc05337b006bed4ea3ea23e7b"
+    },
+    "validation": {
+      "n": 1832,
+      "actions_exact": true,
+      "max_logit_error": 1.9073486328125e-06,
+      "max_logit_error_vs_cuda": 8.106231689453125e-06,
+      "cpu_median_ms": 0.346591230481863,
+      "cpu_p95_ms": 0.3517491277307272,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed1": {
+    "seed": 1,
+    "variant": "rgb_us",
+    "epoch": 33,
+    "score": 93.80292246145905,
+    "onnx": "pi_spd100_stateful_gru_v7_64_noflip_rgb_us_seed1_ep33_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v7_64_noflip_rgb_us_seed1_ep33_20261211.json",
+    "sha256": {
+      "onnx": "4dbec378c5c8c1d49883f8ea27d7f7e8bc55dc840aad2713f27581ba729eaa59",
+      "json": "e83c8c713ba0fd60f595fc807538a417cd0bff965faf2ef001b5134e4f560364"
+    },
+    "validation": {
+      "n": 1832,
+      "actions_exact": true,
+      "max_logit_error": 2.86102294921875e-06,
+      "max_logit_error_vs_cuda": 9.5367431640625e-06,
+      "cpu_median_ms": 0.33704983070492744,
+      "cpu_p95_ms": 0.34241785760968924,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_seed2": {
+    "seed": 2,
+    "variant": "rgb",
+    "epoch": 28,
+    "score": 94.44506487189415,
+    "onnx": "pi_spd100_stateful_gru_v7_64_noflip_rgb_seed2_ep28_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v7_64_noflip_rgb_seed2_ep28_20261211.json",
+    "sha256": {
+      "onnx": "338879ac977e8484cab6bef0637164d529cc7fae7a10327e54de6cc4ae1a8532",
+      "json": "85b37c28bfe3b493d75712d5df6f17f17ab72b45bd1fb8f50c5763b06443fc4c"
+    },
+    "validation": {
+      "n": 1832,
+      "actions_exact": true,
+      "max_logit_error": 2.86102294921875e-06,
+      "max_logit_error_vs_cuda": 1.1444091796875e-05,
+      "cpu_median_ms": 0.3415441606193781,
+      "cpu_p95_ms": 0.34758413676172495,
+      "ir": 9,
+      "opset": 20
+    }
+  },
+  "rgb_us_seed2": {
+    "seed": 2,
+    "variant": "rgb_us",
+    "epoch": 49,
+    "score": 94.1973902339756,
+    "onnx": "pi_spd100_stateful_gru_v7_64_noflip_rgb_us_seed2_ep49_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v7_64_noflip_rgb_us_seed2_ep49_20261211.json",
+    "sha256": {
+      "onnx": "af21de99caf7a702956f30ad399754629a8e6cdd124c12db2e083d84634b17a2",
+      "json": "26ae4fd831f76a358c76ffacc74fa212cba05ad10787a3d9d3ba09b7a9dfc37c"
+    },
+    "validation": {
+      "n": 1832,
+      "actions_exact": true,
+      "max_logit_error": 3.814697265625e-06,
+      "max_logit_error_vs_cuda": 1.811981201171875e-05,
+      "cpu_median_ms": 0.3442114684730768,
+      "cpu_p95_ms": 0.39175886195153,
+      "ir": 9,
+      "opset": 20
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "rgb": {
+    "best": {
+      "epoch": 6,
+      "old": {
+        "n": 1832,
+        "accuracy": 93.12227074235808,
+        "fwd_left_mean_recall": 94.00133515987174,
+        "recall": {
+          "FWD": 96.16402116402116,
+          "RIGHT": 0.0,
+          "LEFT": 91.83864915572232,
+          "STOP": null
+        },
+        "support": [
+          756,
+          10,
+          1066,
+          0
+        ],
+        "confusion": [
+          [
+            727,
+            0,
+            29,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            87,
+            0,
+            979,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "recovery": {
+        "n": 413,
+        "accuracy": 94.91525423728814,
+        "fwd_left_mean_recall": 94.91871862299786,
+        "recall": {
+          "FWD": 94.9438202247191,
+          "RIGHT": null,
+          "LEFT": 94.8936170212766,
+          "STOP": null
+        },
+        "support": [
+          178,
+          0,
+          235,
+          0
+        ],
+        "confusion": [
+          [
+            169,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            223,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "baseline": {
+      "epoch": 0,
+      "old": {
+        "n": 1832,
+        "accuracy": 93.50436681222706,
+        "fwd_left_mean_recall": 94.44506487189415,
+        "recall": {
+          "FWD": 96.95767195767196,
+          "RIGHT": 0.0,
+          "LEFT": 91.93245778611632,
+          "STOP": null
+        },
+        "support": [
+          756,
+          10,
+          1066,
+          0
+        ],
+        "confusion": [
+          [
+            733,
+            0,
+            23,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            980,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "recovery": {
+        "n": 413,
+        "accuracy": 93.22033898305084,
+        "fwd_left_mean_recall": 93.29309108295482,
+        "recall": {
+          "FWD": 93.82022471910112,
+          "RIGHT": null,
+          "LEFT": 92.76595744680851,
+          "STOP": null
+        },
+        "support": [
+          178,
+          0,
+          235,
+          0
+        ],
+        "confusion": [
+          [
+            167,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "parent": "analysis/pi_stateful_gru_speed100_v7_64_noflip/rgb_seed2_best.pt",
+    "onnx": "pi_spd100_stateful_gru_v8_64_recovery_rgb_seed2_ep6_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v8_64_recovery_rgb_seed2_ep6_20261211.json"
+  },
+  "rgb_us": {
+    "best": {
+      "epoch": 8,
+      "old": {
+        "n": 1832,
+        "accuracy": 92.63100436681223,
+        "fwd_left_mean_recall": 93.69459582874217,
+        "recall": {
+          "FWD": 96.95767195767196,
+          "RIGHT": 0.0,
+          "LEFT": 90.43151969981238,
+          "STOP": null
+        },
+        "support": [
+          756,
+          10,
+          1066,
+          0
+        ],
+        "confusion": [
+          [
+            733,
+            0,
+            23,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            102,
+            0,
+            964,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "recovery": {
+        "n": 413,
+        "accuracy": 94.67312348668281,
+        "fwd_left_mean_recall": 94.84221850346641,
+        "recall": {
+          "FWD": 96.06741573033707,
+          "RIGHT": null,
+          "LEFT": 93.61702127659575,
+          "STOP": null
+        },
+        "support": [
+          178,
+          0,
+          235,
+          0
+        ],
+        "confusion": [
+          [
+            171,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            220,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "baseline": {
+      "epoch": 0,
+      "old": {
+        "n": 1832,
+        "accuracy": 93.39519650655022,
+        "fwd_left_mean_recall": 94.1973902339756,
+        "recall": {
+          "FWD": 95.8994708994709,
+          "RIGHT": 0.0,
+          "LEFT": 92.4953095684803,
+          "STOP": null
+        },
+        "support": [
+          756,
+          10,
+          1066,
+          0
+        ],
+        "confusion": [
+          [
+            725,
+            0,
+            31,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            80,
+            0,
+            986,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "recovery": {
+        "n": 413,
+        "accuracy": 93.94673123486683,
+        "fwd_left_mean_recall": 93.86325603633756,
+        "recall": {
+          "FWD": 93.25842696629213,
+          "RIGHT": null,
+          "LEFT": 94.46808510638297,
+          "STOP": null
+        },
+        "support": [
+          178,
+          0,
+          235,
+          0
+        ],
+        "confusion": [
+          [
+            166,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            222,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "parent": "analysis/pi_stateful_gru_speed100_v7_64_noflip/rgb_us_seed2_best.pt",
+    "onnx": "pi_spd100_stateful_gru_v8_64_recovery_rgb_us_seed2_ep8_20261211.onnx",
+    "json": "pi_spd100_stateful_gru_v8_64_recovery_rgb_us_seed2_ep8_20261211.json"
+  }
+}
